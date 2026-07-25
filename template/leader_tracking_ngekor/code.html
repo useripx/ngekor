@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ngekor - Leader Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#d0e7e6",
+                      "secondary-fixed": "#d9e2ff",
+                      "on-secondary-fixed": "#001945",
+                      "tertiary-fixed-dim": "#98cfe0",
+                      "surface": "#e7fefd",
+                      "secondary-fixed-dim": "#b0c6ff",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "warning-amber": "#F4A261",
+                      "surface-container": "#dbf2f1",
+                      "error": "#ba1a1a",
+                      "success-green": "#2D6A4F",
+                      "on-secondary-fixed-variant": "#00429b",
+                      "on-surface": "#0a1f1f",
+                      "primary": "#0f1e6b",
+                      "inverse-surface": "#1f3434",
+                      "outline-variant": "#c6c5d3",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#FFFFFF",
+                      "on-primary-fixed-variant": "#33408b",
+                      "tertiary-container": "#004452",
+                      "inverse-primary": "#bbc3ff",
+                      "surface-bright": "#e7fefd",
+                      "on-surface-variant": "#454651",
+                      "tertiary": "#002c36",
+                      "surface-container-low": "#e1f8f7",
+                      "surface-container-high": "#d6edec",
+                      "on-background": "#0a1f1f",
+                      "tertiary-fixed": "#b4ebfd",
+                      "on-primary-fixed": "#000f5d",
+                      "on-secondary": "#ffffff",
+                      "background": "#e7fefd",
+                      "error-container": "#ffdad6",
+                      "secondary": "#205abe",
+                      "outline": "#767682",
+                      "surface-main": "#F8FBFA",
+                      "on-secondary-container": "#002f74",
+                      "surface-tint": "#4c58a5",
+                      "on-tertiary-fixed": "#001f27",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#c8dfde",
+                      "on-tertiary-container": "#7ab1c1",
+                      "on-primary-container": "#96a3f5",
+                      "surface-variant": "#d0e7e6",
+                      "on-tertiary-fixed-variant": "#0c4e5c",
+                      "primary-container": "#293681",
+                      "primary-fixed": "#dee0ff",
+                      "secondary-container": "#6a98ff",
+                      "critical-red": "#E63946",
+                      "primary-fixed-dim": "#bbc3ff",
+                      "inverse-on-surface": "#def5f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "margin-mobile": "16px",
+                      "container-padding": "16px",
+                      "base": "4px",
+                      "margin-tablet": "24px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "hankenGrotesk"
+                      ],
+                      "label-md": [
+                              "hankenGrotesk"
+                      ],
+                      "display-lg": [
+                              "manrope"
+                      ],
+                      "title-lg": [
+                              "manrope"
+                      ],
+                      "body-lg": [
+                              "hankenGrotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "manrope"
+                      ],
+                      "label-sm": [
+                              "hankenGrotesk"
+                      ],
+                      "headline-lg": [
+                              "manrope"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface h-screen w-full overflow-hidden relative">
+<!-- Background Map Layer -->
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="A clean, modern GPS navigation map interface displaying a clear blue route line winding through a stylized city grid. The map uses a light mode aesthetic with soft pastel greens for parks and light greys for roads, ensuring high contrast for the route line. The visual style is highly functional, crisp, and professional, characteristic of a premium mobile tracking application. The lighting is bright and evenly distributed." data-location="Jakarta" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBEsyHz6Ena3ryfV561guCmAyjx8eAODGBPfEfg3PMi8Bye52iYhGwTgIWQh4EeWYtYfhKhYecrGxwLm7kQMwH3IjZf8orbZrQ7WT32Gfb-IKg6OSx8ET_ilGbHJ9ac-oax_2dV_WArZaThFgaJcIFyXCVJRV_0b3CX11qFo4-5GEPt9skjbLugtuHYbASA77LGYEEDq2eogewj_7MOMnmwGsDpJcQVwp_TsefKLeMr1a8BSxGIerK1RGyE8Ktg_PdOjdsKXS6Caw')"></div>
+<!-- Top Navigation (JSON Anchor) -->
+<header class="absolute z-50 flex justify-between items-center w-full px-margin-mobile py-base bg-surface-container-low dark:bg-surface-container-lowest shadow-sm top-0">
+<button class="flex items-center justify-center p-2 text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-full active:scale-95 opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="satellite_alt">satellite_alt</span>
+</button>
+<h1 class="text-title-lg font-title-lg font-bold text-primary dark:text-primary-fixed">Ngekor</h1>
+<button class="flex items-center justify-center p-2 text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-full active:scale-95 opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="cloud_done">cloud_done</span>
+</button>
+</header>
+<!-- Top Status Bar (GPS & Live Sync) -->
+<div class="absolute top-[60px] left-0 right-0 z-40 px-margin-mobile flex justify-between items-start pointer-events-none">
+<div class="flex gap-2">
+<!-- GPS Signal -->
+<div class="bg-surface-container-lowest shadow-sm rounded-full px-3 py-1.5 flex items-center gap-1.5 border border-outline-variant/30 pointer-events-auto backdrop-blur-md bg-white/90">
+<span class="material-symbols-outlined text-[16px] text-success-green icon-fill" data-icon="signal_cellular_4_bar">signal_cellular_4_bar</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">GPS Kuat</span>
+</div>
+<!-- Live Sync -->
+<div class="bg-surface-container-lowest shadow-sm rounded-full px-3 py-1.5 flex items-center gap-1.5 border border-outline-variant/30 pointer-events-auto backdrop-blur-md bg-white/90">
+<span class="material-symbols-outlined text-[16px] text-primary icon-fill animate-pulse" data-icon="sensors">sensors</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Live Sync</span>
+</div>
+</div>
+<!-- Waypoint Emoji Bar (Right Side) -->
+<div class="flex flex-col gap-3 pointer-events-auto mt-4">
+<button class="w-12 h-12 bg-surface-container-lowest rounded-full shadow-lg flex items-center justify-center border border-outline-variant/20 hover:bg-surface-container-high transition-colors active:scale-95 group relative">
+<span class="text-xl">⛽</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest rounded-full shadow-lg flex items-center justify-center border border-outline-variant/20 hover:bg-surface-container-high transition-colors active:scale-95 group relative">
+<span class="text-xl">⚠️</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest rounded-full shadow-lg flex items-center justify-center border border-outline-variant/20 hover:bg-surface-container-high transition-colors active:scale-95 group relative">
+<span class="text-xl">☕</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest rounded-full shadow-lg flex items-center justify-center border border-outline-variant/20 hover:bg-surface-container-high transition-colors active:scale-95 group relative">
+<span class="text-xl">📸</span>
+</button>
+</div>
+</div>
+<!-- Layer Selector FAB -->
+<div class="absolute bottom-[280px] right-margin-mobile z-40">
+<button class="w-14 h-14 bg-surface-container-lowest text-primary rounded-xl shadow-lg flex items-center justify-center border border-outline-variant/20 hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+</button>
+</div>
+<!-- Draggable Bottom Sheet -->
+<!-- Note: BottomNavBar is suppressed due to Task-Focused Semantic Shell Mandate -->
+<div class="absolute bottom-0 w-full z-50 bg-surface-container-lowest rounded-t-3xl shadow-[0_-8px_30px_rgba(41,54,129,0.12)] border-t border-outline-variant/20 transition-transform duration-300 transform translate-y-0 flex flex-col">
+<!-- Drag Handle Indicator -->
+<div class="w-full flex justify-center pt-3 pb-2">
+<div class="w-12 h-1.5 bg-outline-variant/50 rounded-full"></div>
+</div>
+<div class="px-margin-tablet pb-8 pt-2 flex flex-col gap-6">
+<!-- Live Metrics -->
+<div class="flex flex-col items-center justify-center text-center">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Kecepatan Saat Ini</p>
+<div class="flex items-baseline gap-1">
+<h2 class="font-display-lg text-display-lg text-primary">68</h2>
+<span class="font-title-lg text-title-lg text-on-surface-variant">km/j</span>
+</div>
+</div>
+<!-- Secondary Metrics Grid -->
+<div class="grid grid-cols-2 gap-4 bg-surface-container-low rounded-2xl p-4 border border-outline-variant/30">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary mb-1" data-icon="route">route</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Jarak Tempuh</p>
+<p class="font-title-lg text-title-lg text-on-surface">12.4 km</p>
+</div>
+<div class="flex flex-col items-center border-l border-outline-variant/30">
+<span class="material-symbols-outlined text-secondary mb-1" data-icon="timer">timer</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Waktu Aktif</p>
+<p class="font-title-lg text-title-lg text-on-surface">45 mnt</p>
+</div>
+</div>
+<!-- Control Buttons -->
+<div class="flex gap-4 w-full">
+<button class="flex-1 bg-surface-container border border-primary/20 text-primary font-label-md text-label-md py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="pause">pause</span>
+                    Pause
+                </button>
+<button class="flex-[2] bg-primary text-on-primary font-title-lg text-title-lg py-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:bg-primary/90 transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="stop_circle">stop_circle</span>
+                    Selesaikan Perjalanan
+                </button>
+</div>
+</div>
+</div>
+</body></html>

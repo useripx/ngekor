@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile QR Code - Ngekor</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d0e7e6",
+                        "secondary-fixed": "#d9e2ff",
+                        "on-secondary-fixed": "#001945",
+                        "tertiary-fixed-dim": "#98cfe0",
+                        "surface": "#e7fefd",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "warning-amber": "#F4A261",
+                        "surface-container": "#dbf2f1",
+                        "error": "#ba1a1a",
+                        "success-green": "#2D6A4F",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "on-surface": "#0a1f1f",
+                        "primary": "#0f1e6b",
+                        "inverse-surface": "#1f3434",
+                        "outline-variant": "#c6c5d3",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#FFFFFF",
+                        "on-primary-fixed-variant": "#33408b",
+                        "tertiary-container": "#004452",
+                        "inverse-primary": "#bbc3ff",
+                        "surface-bright": "#e7fefd",
+                        "on-surface-variant": "#454651",
+                        "tertiary": "#002c36",
+                        "surface-container-low": "#e1f8f7",
+                        "surface-container-high": "#d6edec",
+                        "on-background": "#0a1f1f",
+                        "tertiary-fixed": "#b4ebfd",
+                        "on-primary-fixed": "#000f5d",
+                        "on-secondary": "#ffffff",
+                        "background": "#e7fefd",
+                        "error-container": "#ffdad6",
+                        "secondary": "#205abe",
+                        "outline": "#767682",
+                        "surface-main": "#F8FBFA",
+                        "on-secondary-container": "#002f74",
+                        "surface-tint": "#4c58a5",
+                        "on-tertiary-fixed": "#001f27",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#c8dfde",
+                        "on-tertiary-container": "#7ab1c1",
+                        "on-primary-container": "#96a3f5",
+                        "surface-variant": "#d0e7e6",
+                        "on-tertiary-fixed-variant": "#0c4e5c",
+                        "primary-container": "#293681",
+                        "primary-fixed": "#dee0ff",
+                        "secondary-container": "#6a98ff",
+                        "critical-red": "#E63946",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "inverse-on-surface": "#def5f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "margin-mobile": "16px",
+                        "container-padding": "16px",
+                        "base": "4px",
+                        "margin-tablet": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk", "sans-serif"],
+                        "label-md": ["Hanken Grotesk", "sans-serif"],
+                        "display-lg": ["Manrope", "sans-serif"],
+                        "title-lg": ["Manrope", "sans-serif"],
+                        "body-lg": ["Hanken Grotesk", "sans-serif"],
+                        "headline-lg-mobile": ["Manrope", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "sans-serif"],
+                        "headline-lg": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md h-screen w-screen overflow-hidden flex flex-col relative">
+<!-- Blurred Background Content (Simulating app beneath) -->
+<div class="absolute inset-0 w-full h-full object-cover opacity-50 filter blur-sm" data-alt="A stylized, modern topographic map interface displaying a GPS route. The visual style is crisp and corporate, utilizing a light teal background with deep blue and sky blue accent lines indicating routes. The scene is slightly blurred to serve as a background layer, emphasizing depth and an adventurous, reliable tone." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUzinrQaIOGql-ANrWtgkw1few21m3RfAjFRKXermDX0XSItqsBJbhR-pwryVDR6CFYNIqqiAK1hVgCtBetB6Ok5ytR3bFxsW14AS_w-Dk6LknylUc2kZrl7pe8Xhoh0RXrxPjpjFHCn1dqXk4EwS2m1AY_i2ZijTjSqZZNfnLkD7LS90d9Nt1OO8T94vz-oxjwR2__fkz2VaxJK2zUG5_BjSpXXcH908-o2-qQbSS99mGXo46LYLTrj9bgLA_Ui213HaRDq6wVQ')"></div>
+<!-- TopAppBar -->
+<header class="bg-surface-container-low shadow-sm docked full-width top-0 z-10 w-full">
+<div class="flex justify-between items-center w-full px-margin-mobile py-base h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">satellite_alt</span>
+<span class="font-title-lg text-title-lg font-bold text-primary">Ngekor</span>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors rounded-full p-2 cursor-pointer" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+</div>
+</header>
+<!-- Overlay & Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-container-padding bg-inverse-surface/40 backdrop-blur-md transition-opacity">
+<!-- Modal Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-lg w-full max-w-sm overflow-hidden flex flex-col transform transition-all scale-100 relative" style="box-shadow: 0px 4px 12px rgba(15, 30, 107, 0.08); border: 1px solid #95CCDD;">
+<!-- Close Button -->
+<button aria-label="Close modal" class="absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high rounded-full p-1 transition-colors z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<div class="p-6 flex flex-col items-center">
+<!-- Heading -->
+<h2 class="font-title-lg text-title-lg text-on-surface mb-2 mt-4 text-center">Scan QR Saya</h2>
+<!-- Description -->
+<p class="font-body-md text-body-md text-on-surface-variant text-center mb-8">
+                    Tunjukkan ke teman untuk menambahkan kontak
+                </p>
+<!-- QR Code Display Area -->
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm border border-outline-variant/30 mb-6 w-56 h-56 flex items-center justify-center relative">
+<!-- Faux QR Code styling -->
+<div class="w-full h-full relative" data-alt="A clean, high-contrast QR code generated in deep blue against a pure white background. The QR code has a modern, slightly rounded pixel design, looking crisp and scannable. It is centered within a rounded rectangular container. The overall aesthetic is corporate, precise, and highly legible." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD8tQMw1LRXa2hruQgEhjsZZZcDRoLPr0C5Ow65IEnfHoIc0XDgABS0gt02PvBOZgLVV8oJTqmrKyh8awLxgVhOda86JBF9Y9QoB7jOkEoqern3LnB_4bGKMKNF-YHx_jpIkX_rZilFQk81BWGjZ1HB3PnEcKNxiS3_erZNLba4CkFjfa901w_MOPSJ1LES_1aAsA4ojsIy4fc_IJPf4NpSRdQ9zBTYXO8kTcO7qKEx4VMzGM4MQL5uDk3iBuvDjNOlV1VOG8ns8A')"></div>
+<!-- Scanning frame accents -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-secondary-container rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-secondary-container rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-secondary-container rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-secondary-container rounded-br-lg"></div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-3 px-6 rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">share</span>
+                    Bagikan Tautan
+                </button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-40 bg-surface border-t border-outline-variant shadow-lg rounded-t-xl">
+<div class="flex justify-around items-center px-gutter pb-4 pt-2">
+<!-- Explore (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-full px-4 py-1 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="font-label-sm text-label-sm mt-1">Explore</span>
+</button>
+<!-- Convoy (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-full px-4 py-1 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group_work</span>
+<span class="font-label-sm text-label-sm mt-1">Convoy</span>
+</button>
+<!-- Friends (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-full px-4 py-1 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="font-label-sm text-label-sm mt-1">Friends</span>
+</button>
+<!-- Profile (Active) -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-highest transition-all scale-90 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-1 font-bold">Profile</span>
+</button>
+</div>
+</nav>
+</body></html>

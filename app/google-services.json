@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "595294249928",
+    "project_id": "ngekor-app",
+    "storage_bucket": "ngekor-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:595294249928:android:8fa5ba6442a1fb65c456fd",
+        "android_client_info": {
+          "package_name": "com.yogiario.ngekorapps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuRAVSXGpetK1dTYB7L6wLPIztYGbncLY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

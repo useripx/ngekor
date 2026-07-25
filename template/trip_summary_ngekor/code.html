@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ngekor - Track Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#d0e7e6",
+                      "secondary-fixed": "#d9e2ff",
+                      "on-secondary-fixed": "#001945",
+                      "tertiary-fixed-dim": "#98cfe0",
+                      "surface": "#e7fefd",
+                      "secondary-fixed-dim": "#b0c6ff",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "warning-amber": "#F4A261",
+                      "surface-container": "#dbf2f1",
+                      "error": "#ba1a1a",
+                      "success-green": "#2D6A4F",
+                      "on-secondary-fixed-variant": "#00429b",
+                      "on-surface": "#0a1f1f",
+                      "primary": "#0f1e6b",
+                      "inverse-surface": "#1f3434",
+                      "outline-variant": "#c6c5d3",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#FFFFFF",
+                      "on-primary-fixed-variant": "#33408b",
+                      "tertiary-container": "#004452",
+                      "inverse-primary": "#bbc3ff",
+                      "surface-bright": "#e7fefd",
+                      "on-surface-variant": "#454651",
+                      "tertiary": "#002c36",
+                      "surface-container-low": "#e1f8f7",
+                      "surface-container-high": "#d6edec",
+                      "on-background": "#0a1f1f",
+                      "tertiary-fixed": "#b4ebfd",
+                      "on-primary-fixed": "#000f5d",
+                      "on-secondary": "#ffffff",
+                      "background": "#e7fefd",
+                      "error-container": "#ffdad6",
+                      "secondary": "#205abe",
+                      "outline": "#767682",
+                      "surface-main": "#F8FBFA",
+                      "on-secondary-container": "#002f74",
+                      "surface-tint": "#4c58a5",
+                      "on-tertiary-fixed": "#001f27",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#c8dfde",
+                      "on-tertiary-container": "#7ab1c1",
+                      "on-primary-container": "#96a3f5",
+                      "surface-variant": "#d0e7e6",
+                      "on-tertiary-fixed-variant": "#0c4e5c",
+                      "primary-container": "#293681",
+                      "primary-fixed": "#dee0ff",
+                      "secondary-container": "#6a98ff",
+                      "critical-red": "#E63946",
+                      "primary-fixed-dim": "#bbc3ff",
+                      "inverse-on-surface": "#def5f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "margin-mobile": "16px",
+                      "container-padding": "16px",
+                      "base": "4px",
+                      "margin-tablet": "24px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "hankenGrotesk"
+                      ],
+                      "label-md": [
+                              "hankenGrotesk"
+                      ],
+                      "display-lg": [
+                              "manrope"
+                      ],
+                      "title-lg": [
+                              "manrope"
+                      ],
+                      "body-lg": [
+                              "hankenGrotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "manrope"
+                      ],
+                      "label-sm": [
+                              "hankenGrotesk"
+                      ],
+                      "headline-lg": [
+                              "manrope"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #F8FBFA; /* surface-main */
+            color: #0a1f1f; /* on-surface */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 12px rgba(15, 30, 107, 0.08); /* Indigo-tinted shadow */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md antialiased pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low shadow-sm w-full sticky top-0 z-50 flex justify-between items-center px-margin-mobile py-base md:hidden">
+<button class="p-2 text-primary hover:bg-surface-container-high transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="text-title-lg font-title-lg font-bold text-primary">Track Statistics</h1>
+<button class="p-2 text-primary hover:bg-surface-container-high transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- Desktop Sidebar Shell (hidden on mobile, relevant context for desktop) -->
+<div class="hidden md:flex h-screen fixed left-0 top-0 w-72 bg-surface shadow-xl flex-col py-6 rounded-r-xl z-50 border-r border-outline-variant">
+<div class="px-6 pb-6 border-b border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary">
+<img alt="Explorer Name" class="w-full h-full object-cover" data-alt="A close up, vibrant portrait of an adventurous explorer wearing a modern hiking jacket, light mode aesthetic, bright studio lighting, soft shadows, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSyMZZRtyBNudFdv71gEpE2AZo9IYT_m0B5JYP5OLt7meAk735_zlDmxWeIeUSliBi9fQZkm6xen3Rqyx2r1c7A0RxArUBvTDHjeTuoQPQVCA32_j95jHe_KnFb7h-MwQmtdGNzLLXTPc_hHGZovmDf68CeCi5ueQNj4LzZZb5OFagcvyXDYb0yktsRqNqGiwOkUyfrc6bJ_Fhncn0p0JjYmhiHqLh9zufRLxfA_NaGDRDRsKHnBgESfPUzGGqHXkZp1XQRnu7tg"/>
+</div>
+<div>
+<h2 class="text-title-lg font-title-lg font-bold text-primary">Explorer Name</h2>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Nexus Global Member</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-full bg-success-green"></span>
+<span class="text-[10px] text-on-surface-variant">Online • GPS Active</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-4 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="navigation">navigation</span>
+<span class="font-label-md text-label-md">Active Trip</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Saved Routes</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 bg-secondary-fixed text-on-secondary-fixed font-bold rounded-full mx-2 scale-95 opacity-90 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-md text-label-md">Travel Stats</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors mx-2 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Main Content Area -->
+<main class="md:ml-72 max-w-4xl mx-auto p-margin-mobile md:p-margin-tablet pt-4 md:pt-margin-tablet space-y-6">
+<!-- Desktop Header (hidden on mobile) -->
+<div class="hidden md:flex justify-between items-center mb-6">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-primary">Trip Summary</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Review your recent expedition details.</p>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full flex items-center justify-center bg-surface-container-lowest card-shadow">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Miniature Map View -->
+<section class="bg-surface-container-lowest rounded-xl card-shadow overflow-hidden relative">
+<div class="h-48 md:h-64 w-full bg-surface-variant relative overflow-hidden" data-alt="A highly detailed, modern topographical map view focused on a winding mountain road route. The map features subtle elevation lines, soft teal and white terrain layers, with a prominent deep blue path highlighting the recorded journey. Clean, corporate GPS aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGyDvaomR3RbSy_4fI3lf0iwy6VgLH9zIZtH8YfacBo9OMixyOdEWjq0hkXmZYfTmGso4vffuo9sz29Zz87wE4zdZxaufMaQRNHXIWT5klTF9YLrhVgSfL14dzRxfYsCKNQQjvmNGT_4YvprVOH-ejw9hx2VeGl2zCKPWjNP4RgY3mu_cUdBj-XpjqV_T_nA1z0rNKxuTVJfSqKVqFqdEljSu8W9x_rrFM1fXCY2-xcPqhXSkctTpmmqdXQ8ls7FLqbNz_fqVV3w')">
+<!-- Map Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent"></div>
+<!-- Start/End Markers (Decorative) -->
+<div class="absolute top-1/4 left-1/4 flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2">
+<div class="w-4 h-4 rounded-full bg-success-green border-2 border-white shadow-md"></div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2">
+<div class="w-6 h-6 rounded-full bg-error border-2 border-white shadow-md flex items-center justify-center">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="p-4 flex justify-between items-center border-t border-surface-container-low">
+<div>
+<h3 class="text-title-lg font-title-lg text-primary">Mount Bromo Expedition</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Today, 08:30 AM - 02:15 PM</p>
+</div>
+<div class="bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant">
+<span class="text-label-sm font-label-sm text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
+                        Completed
+                    </span>
+</div>
+</div>
+</section>
+<!-- Statistics Grid (Bento Style) -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Total Distance -->
+<div class="bg-surface-container-lowest rounded-xl p-4 card-shadow flex flex-col justify-between h-32 md:col-span-1 border border-transparent hover:border-tertiary-fixed-dim transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-label-md text-label-md">Distance</span>
+</div>
+<div>
+<span class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary">124.5</span>
+<span class="text-body-md font-body-md text-on-surface-variant ml-1">km</span>
+</div>
+</div>
+<!-- Travel Time -->
+<div class="bg-surface-container-lowest rounded-xl p-4 card-shadow flex flex-col justify-between h-32 md:col-span-1 border border-transparent hover:border-tertiary-fixed-dim transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-md text-label-md">Time</span>
+</div>
+<div>
+<span class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary">5<span class="text-title-lg text-on-surface-variant font-normal ml-1 mr-1">h</span>45<span class="text-title-lg text-on-surface-variant font-normal ml-1">m</span></span>
+</div>
+</div>
+<!-- Speed (Avg & Max) -->
+<div class="bg-surface-container-lowest rounded-xl p-4 card-shadow flex flex-col justify-between h-32 col-span-2 md:col-span-2 border border-transparent hover:border-tertiary-fixed-dim transition-colors relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-5">
+<span class="material-symbols-outlined text-[120px]" data-icon="speed">speed</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant relative z-10">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+<span class="font-label-md text-label-md">Speed</span>
+</div>
+<div class="flex justify-between items-end relative z-10 w-full pr-4">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Average</p>
+<span class="text-title-lg font-title-lg text-primary">42.8 <span class="text-label-sm font-normal text-on-surface-variant">km/h</span></span>
+</div>
+<div class="w-[1px] h-10 bg-outline-variant"></div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Maximum</p>
+<span class="text-title-lg font-title-lg text-primary">85.2 <span class="text-label-sm font-normal text-on-surface-variant">km/h</span></span>
+</div>
+</div>
+</div>
+<!-- Elevation (Wide Card) -->
+<div class="bg-primary-container rounded-xl p-4 card-shadow flex flex-col justify-between h-32 col-span-2 md:col-span-4 border border-transparent relative overflow-hidden">
+<!-- Decorative background elements -->
+<div class="absolute right-0 bottom-0 w-1/2 h-full bg-gradient-to-l from-primary/30 to-transparent"></div>
+<svg class="absolute bottom-0 left-0 w-full h-1/2 opacity-20 text-on-primary-container" fill="none" preserveaspectratio="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 100 L 20 60 L 40 80 L 60 30 L 80 50 L 100 10 L 100 100 Z" fill="currentColor"></path>
+</svg>
+<div class="flex items-center gap-2 text-on-primary-container relative z-10">
+<span class="material-symbols-outlined" data-icon="terrain">terrain</span>
+<span class="font-label-md text-label-md text-on-primary-container">Elevation Profile</span>
+</div>
+<div class="flex justify-between items-end relative z-10 w-full pr-4">
+<div>
+<p class="text-label-sm font-label-sm text-on-primary-container/80 mb-1">Gain</p>
+<span class="text-title-lg font-title-lg text-on-primary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-success-green text-[18px] bg-white/20 rounded-full" data-icon="arrow_upward">arrow_upward</span>
+                            +1,240m
+                        </span>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-primary-container/80 mb-1">Loss</p>
+<span class="text-title-lg font-title-lg text-on-primary-container flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-error text-[18px] bg-white/20 rounded-full" data-icon="arrow_downward">arrow_downward</span>
+                            -850m
+                        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- List Waypoint -->
+<section class="bg-surface-container-lowest rounded-xl card-shadow p-4">
+<div class="flex items-center justify-between mb-4 border-b border-surface-container-low pb-2">
+<h3 class="text-title-lg font-title-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="location_on">location_on</span>
+                    Waypoints
+                </h3>
+<span class="bg-surface-container-high text-primary px-2 py-0.5 rounded-full text-label-sm font-label-sm">4 Points</span>
+</div>
+<div class="space-y-4 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
+<!-- Waypoint Item 1 -->
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant z-10 relative">
+<span class="text-xl">☕</span>
+<!-- Line connecting to next -->
+<div class="absolute top-10 left-1/2 w-[2px] h-10 bg-outline-variant -translate-x-1/2"></div>
+</div>
+<div class="flex-1 pb-4">
+<h4 class="font-label-md text-label-md text-primary">Rest Stop Alpha</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">09:15 AM • 25km from start</p>
+</div>
+</div>
+<!-- Waypoint Item 2 -->
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant z-10 relative">
+<span class="text-xl">📸</span>
+<!-- Line connecting to next -->
+<div class="absolute top-10 left-1/2 w-[2px] h-10 bg-outline-variant -translate-x-1/2"></div>
+</div>
+<div class="flex-1 pb-4">
+<h4 class="font-label-md text-label-md text-primary">Scenic Viewpoint</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">11:30 AM • 75km from start</p>
+</div>
+</div>
+<!-- Waypoint Item 3 -->
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant z-10 relative">
+<span class="text-xl">⛽</span>
+<!-- Line connecting to next -->
+<div class="absolute top-10 left-1/2 w-[2px] h-6 bg-outline-variant -translate-x-1/2"></div>
+</div>
+<div class="flex-1 pb-4">
+<h4 class="font-label-md text-label-md text-primary">Refuel Station</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">01:00 PM • 110km from start</p>
+</div>
+</div>
+<!-- Waypoint Item 4 (End) -->
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant z-10">
+<span class="text-xl">🏁</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-primary">Basecamp Arrival</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">02:15 PM • Destination</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<section class="flex flex-col md:flex-row gap-4 pt-4 pb-8 border-t border-surface-container-low">
+<button class="w-full md:w-auto flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg shadow-md hover:bg-primary-fixed-variant hover:shadow-lg transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+                Simpan Riwayat
+            </button>
+<button class="w-full md:w-auto flex-1 bg-transparent border-2 border-primary text-primary font-label-md text-label-md py-3 px-6 rounded-lg hover:bg-surface-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                Share Screenshot &amp; Statistik
+            </button>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only - Relevant for a main destination context, but stats usually imply a flow. I will suppress it based on the rule "Task-Focused: Any sub-page featuring a Close or Back action". The top bar has a Close/Back action. Thus, no BottomNav). -->
+<!-- However, to strictly adhere to the prompt's structural hints if it were a main tab, I won't include it to keep focus on the task. -->
+</body></html>

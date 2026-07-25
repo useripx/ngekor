@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ngekor - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d0e7e6",
+                        "secondary-fixed": "#d9e2ff",
+                        "on-secondary-fixed": "#001945",
+                        "tertiary-fixed-dim": "#98cfe0",
+                        "surface": "#e7fefd",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "warning-amber": "#F4A261",
+                        "surface-container": "#dbf2f1",
+                        "error": "#ba1a1a",
+                        "success-green": "#2D6A4F",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "on-surface": "#0a1f1f",
+                        "primary": "#0f1e6b",
+                        "inverse-surface": "#1f3434",
+                        "outline-variant": "#c6c5d3",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#FFFFFF",
+                        "on-primary-fixed-variant": "#33408b",
+                        "tertiary-container": "#004452",
+                        "inverse-primary": "#bbc3ff",
+                        "surface-bright": "#e7fefd",
+                        "on-surface-variant": "#454651",
+                        "tertiary": "#002c36",
+                        "surface-container-low": "#e1f8f7",
+                        "surface-container-high": "#d6edec",
+                        "on-background": "#0a1f1f",
+                        "tertiary-fixed": "#b4ebfd",
+                        "on-primary-fixed": "#000f5d",
+                        "on-secondary": "#ffffff",
+                        "background": "#e7fefd",
+                        "error-container": "#ffdad6",
+                        "secondary": "#205abe",
+                        "outline": "#767682",
+                        "surface-main": "#F8FBFA",
+                        "on-secondary-container": "#002f74",
+                        "surface-tint": "#4c58a5",
+                        "on-tertiary-fixed": "#001f27",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#c8dfde",
+                        "on-tertiary-container": "#7ab1c1",
+                        "on-primary-container": "#96a3f5",
+                        "surface-variant": "#d0e7e6",
+                        "on-tertiary-fixed-variant": "#0c4e5c",
+                        "primary-container": "#293681",
+                        "primary-fixed": "#dee0ff",
+                        "secondary-container": "#6a98ff",
+                        "critical-red": "#E63946",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "inverse-on-surface": "#def5f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "margin-mobile": "16px",
+                        "container-padding": "16px",
+                        "base": "4px",
+                        "margin-tablet": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk", "sans-serif"],
+                        "label-md": ["Hanken Grotesk", "sans-serif"],
+                        "display-lg": ["Manrope", "sans-serif"],
+                        "title-lg": ["Manrope", "sans-serif"],
+                        "body-lg": ["Hanken Grotesk", "sans-serif"],
+                        "headline-lg-mobile": ["Manrope", "sans-serif"],
+                        "label-sm": ["Hanken Grotesk", "sans-serif"],
+                        "headline-lg": ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .font-body-md { font-family: 'Hanken Grotesk', sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+        .font-label-md { font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; line-height: 20px; letter-spacing: 0.01em; font-weight: 600; }
+        .font-display-lg { font-family: 'Manrope', sans-serif; font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 800; }
+        .font-title-lg { font-family: 'Manrope', sans-serif; font-size: 20px; line-height: 28px; font-weight: 600; }
+        .font-body-lg { font-family: 'Hanken Grotesk', sans-serif; font-size: 18px; line-height: 26px; font-weight: 400; }
+        .font-headline-lg-mobile { font-family: 'Manrope', sans-serif; font-size: 24px; line-height: 32px; font-weight: 700; }
+        .font-label-sm { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; line-height: 16px; letter-spacing: 0.04em; font-weight: 500; }
+        .font-headline-lg { font-family: 'Manrope', sans-serif; font-size: 32px; line-height: 40px; font-weight: 700; }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Persistent Offline Pill (Hidden by default, shown via JS if offline) -->
+<div class="hidden fixed top-0 w-full z-[100] bg-surface-container-highest border-b border-outline-variant py-1 text-center shadow-sm" id="offline-indicator">
+<p class="font-label-sm text-on-surface-variant flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">cloud_off</span>
+            Data Cached. Waiting for signal.
+        </p>
+</div>
+<!-- TopAppBar (From JSON) -->
+<header class="docked full-width top-0 bg-surface-container-low shadow-sm flex justify-between items-center w-full px-margin-mobile py-base sticky z-40 transition-all duration-300">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container border-2 border-primary-fixed shadow-sm flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up headshot of a rugged explorer wearing adventure gear, set against an out of focus mountainous background during golden hour. The lighting is soft and warm, emphasizing a dependable and adventurous mood. The image should fit within a modern UI circular avatar frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6VhF0RPJQw03iLi_IvvpzXzru1jbuxqgVO1hb8RvhSHq27poM55eYLJwqBukt6UPszxYyLAtP1rEhfDGreC8JAqespyRImwU9Ymhci-nO7yUkoyvt0OyTNbQ2Bh87tGhzQ1oCJyf-cfRK5OznRGJNk58AcT7Mc1aZmXUeis7PrERpO4F6p952IwXMrk-Ydj75UeHdnZK4Yk7Edo4woy3AdXQeV2wbvr6RuK3CEozKTsnmwnzH_Sh9NDwJBg3TmN0RoKYL-P_r5Q"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg font-bold text-primary">Ngekor</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors flex items-center justify-center text-primary relative group">
+<span class="material-symbols-outlined icon-filled">cloud_done</span>
+<span class="absolute right-2 top-2 w-2 h-2 rounded-full bg-success-green border border-white"></span>
+</button>
+</header>
+<main class="px-margin-mobile md:px-margin-tablet py-6 max-w-7xl mx-auto space-y-8">
+<!-- Header / Welcome -->
+<section class="space-y-1">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-on-background">Ready to explore?</h1>
+<p class="font-body-md text-on-surface-variant">Your convoy is waiting for the signal.</p>
+</section>
+<!-- Mulai Konvoi Section (Primary Action) -->
+<section class="relative rounded-2xl overflow-hidden shadow-lg bg-white border border-outline-variant/30 group">
+<!-- Background Image / Map Graphic -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40 mix-blend-multiply" data-alt="A top-down view of a stylized digital topographic map with topographic lines in light teal and subtle deep blue accents. The map shows a clear route line wrapping around terrain. The overall aesthetic is clean, modern, light-mode, and adventurous, suitable for a navigation app background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFOO19hD6NSV5VowjeYUPyVDOp5_aJluxb41JrWjUCJl1OZlyez7XE99m6rEvo-33An5r7z_ZanApBpPKL-1EZhEfFNqopEia4MIfgguwQF6c4iyrqMEmN6MKvSzWrF7PEAnf1ceidSdqzLHaYnpJUpUEdS3d-NYKlFpd9q3ryEaZ4vqwE3d7_dDRLx4rIPFYF7z_dRAK5xodRZW88GLS-u0HN0e59egp9x17NjjSRiWwI7NtqR1c6ApKoXQa8SEKJfS1vfpKJ6g')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent"></div>
+</div>
+<div class="relative z-10 p-6 flex flex-col items-center text-center space-y-6 mt-12">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center shadow-md transform group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-on-primary text-3xl icon-filled">add_location_alt</span>
+</div>
+<div class="space-y-2">
+<h2 class="font-title-lg text-primary">Mulai Konvoi</h2>
+<p class="font-body-md text-on-surface-variant max-w-xs mx-auto">Start recording your route and share your live location with your group.</p>
+</div>
+<button class="w-full md:w-auto bg-primary text-on-primary font-label-md px-8 py-4 rounded-xl shadow-[0px_4px_12px_rgba(41,54,129,0.2)] hover:bg-primary-container hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_arrow</span>
+                     Buat Rute Baru
+                 </button>
+</div>
+</section>
+<!-- Susul Teman Section (Active Convoys) -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary icon-filled text-[20px]">share_location</span>
+                    Susul Teman
+                </h3>
+<button class="font-label-md text-secondary hover:text-primary transition-colors">Lihat Semua</button>
+</div>
+<!-- Bento Grid for Convoys -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Convoy Card 1 -->
+<div class="bg-white rounded-xl p-4 shadow-[0px_4px_12px_rgba(41,54,129,0.08)] border border-transparent hover:border-tertiary-fixed-dim transition-colors flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-32 h-32 bg-secondary-fixed/30 rounded-bl-full -z-0 translate-x-8 -translate-y-8 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="relative z-10 space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="A portrait of an outdoor enthusiast with a beard, wearing a climbing helmet, looking focused. The background is a slightly blurred rocky terrain. The lighting is crisp and natural, highlighting a dependable modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHqxGNvqorxh3ceAO9E73Ryq2L_rVRBwtAj4-JCSyGWpct0joofgwZQSi_W5n7-Ev_uGB_FKaI2Ug8HUeLA5LsKQNJy6lA5B4c7L8MaoZ5UoW13dB0LjiPaEmxOfWCaakzkE4HtaU1dqigbwebdV4uTU16dfLCUOcqjrBanfPpf2MpMFZ_qWwY9NbAI_SSuQ_DOhF0A-Ts2D5LvrUvlYBaj4ot-IttbcYJXhvhbd7geNu0EmXLfCFWu8Et_rdVYDqkgafPu1pXLw"/>
+</div>
+<div>
+<p class="font-label-md text-on-background">Bima (Leader)</p>
+<p class="font-label-sm text-success-green flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-success-green"></span>
+                                        Moving • 45km/h
+                                    </p>
+</div>
+</div>
+<div class="bg-surface-container text-primary font-label-sm px-2 py-1 rounded-md">
+                                2.4 km away
+                            </div>
+</div>
+<div class="bg-surface-main p-3 rounded-lg flex items-start gap-3 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-0.5">location_on</span>
+<div>
+<p class="font-label-sm text-on-surface-variant">Last Location</p>
+<p class="font-body-md text-on-background font-medium">Jalur Lintas Selatan, Km 42</p>
+</div>
+</div>
+<button class="w-full bg-secondary-fixed hover:bg-secondary-fixed-dim text-on-secondary-fixed font-label-md py-3 rounded-lg transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+                            Susul Sekarang
+                        </button>
+</div>
+</div>
+<!-- Convoy Card 2 -->
+<div class="bg-white rounded-xl p-4 shadow-[0px_4px_12px_rgba(41,54,129,0.08)] border border-transparent hover:border-tertiary-fixed-dim transition-colors flex flex-col justify-between h-full relative overflow-hidden group opacity-80 hover:opacity-100">
+<div class="absolute right-0 top-0 w-32 h-32 bg-warning-amber/10 rounded-bl-full -z-0 translate-x-8 -translate-y-8 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="relative z-10 space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover grayscale" data-alt="A portrait of a female driver wearing sunglasses, shot from inside a vehicle. Soft natural light illuminates her face. The mood is calm and focused, fitting a modern travel tracking application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0o1dhp9SFiW5IOBBUXSGgLR2yl9o89WVMvLjYkEZBfZLTWnfusNxK1FZ7mZyKRzrlbDt5V6h3MfvoMlSOEgbLqEV8YkDAZFheUDKhMK0ltt8XAeGwrqc3TCZ9vvNpF9p1tJ4UvngpXh3czUn3LF5-MWofs5v0sPMQfBSv70aX48JU3ON9jomvlAmwoDpLWtHwYp3WdCuSmEi1F8LNV_5EATV8BhbU4J88GRmxIFVEoDWDoQOLgtyB91HnvEE93uVK_Nq6EkgsEw"/>
+</div>
+<div>
+<p class="font-label-md text-on-background">Sari (Leader)</p>
+<p class="font-label-sm text-warning-amber flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-warning-amber"></span>
+                                        Stopped • 15m ago
+                                    </p>
+</div>
+</div>
+<div class="bg-surface-container text-on-surface-variant font-label-sm px-2 py-1 rounded-md">
+                                12 km away
+                            </div>
+</div>
+<div class="bg-surface-main p-3 rounded-lg flex items-start gap-3 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-0.5">location_on</span>
+<div>
+<p class="font-label-sm text-on-surface-variant">Last Location</p>
+<p class="font-body-md text-on-background font-medium">Rest Area KM 102</p>
+</div>
+</div>
+<button class="w-full bg-surface-container-highest hover:bg-surface-dim text-on-surface font-label-md py-3 rounded-lg transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            Lihat Lokasi
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Teman Saya Section (Friends) -->
+<section class="space-y-4">
+<h3 class="font-title-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary icon-filled text-[20px]">group</span>
+                Teman Saya
+            </h3>
+<!-- Horizontal Scrollable List -->
+<div class="flex gap-4 overflow-x-auto pb-4 snap-x hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Friend Item 1 -->
+<div class="snap-start flex flex-col items-center space-y-2 min-w-[80px]">
+<div class="relative">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary-fixed shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A bright, cheerful portrait of a young man against a light blue sky. He is smiling. The styling is modern and clean, fitting a friendly app avatar aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfEaujwD5YG8sd86FKTBqYYMWVKC7E4OJTwGI0gEVmbet53E2_gaq3pTrOfuX78pdRiwAxhUdzc2Za5R1_YSV3VMo0Bs1rY1XeXk6oDQlzGLcVN_Ju6DYbTSBWSQZRNy_N_5pn784OXVvwANnlLZ5dA-ys4blOph2plManHZIjxPpJnZLf97y6bfeK5wjacevgyiJtPrwXWhq5hG6z5BNTUrGvqaAsXRykHACPaGq58wqbZsxuZJqCxFWkfFjaaYkKQAzviyHV-Q"/>
+</div>
+<div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-success-green border-2 border-white"></div>
+</div>
+<p class="font-label-md text-on-background truncate w-20 text-center">Rizky</p>
+</div>
+<!-- Friend Item 2 -->
+<div class="snap-start flex flex-col items-center space-y-2 min-w-[80px]">
+<div class="relative opacity-60">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-outline-variant shadow-sm grayscale">
+<img class="w-full h-full object-cover" data-alt="A portrait of a woman looking thoughtfully away from the camera, wearing a beanie. Muted colors and soft lighting convey a calm, inactive state for a user avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLRa2tvXfq93cxT6Q_FKjBjyZ-slRvlhPZQKkNeRGRKErOX9_YCiyegnjqKVV2p_9HvX6gsNujXstk-SyKdt-tKh4J5Ff0OgQx5nW9hX4JbDsPpl8coDvEN0iae43af8UzW5yQTxFKiaYOg9a6iA4mt98ul-4Ee8qzfuXP02vTRIjKudxGrzACPNoRkUng-2VkNGn16I8yv8J8HFJsshniZm6DyyEGy8NANVgZhlSkGBmt2PtARPUBQXWoBOnhCODe87YeBDSYcw"/>
+</div>
+<div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-outline-variant border-2 border-white"></div>
+</div>
+<p class="font-label-md text-on-surface-variant truncate w-20 text-center">Dewi</p>
+</div>
+<!-- Friend Item 3 -->
+<div class="snap-start flex flex-col items-center space-y-2 min-w-[80px]">
+<div class="relative">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary-fixed shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A dynamic action shot of a person on a mountain bike, face partially obscured by a helmet but clear enough for an avatar. Bright daylight lighting, emphasizing movement and outdoor adventure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1VHuyQ43AXFc-RyaU8jxaNl_7gnPn5HkE85vIVfAWWWknwhDVG7V3l0ThHydb5l1J9-BKM-E5Va8grbA8NIXw6ZFs7tT2bIU_mCQNCwADtnFVwaNF2WpsYgaDkjZUgqWYlp41BH1INJ30Ax6ZifQ1VlKvg4rUMIpAOVr5XnkiMwSQf-9o0R6PoEjdzr-C5cwx0G0AcawrhPh3njyy7P-4iy-ZifDK-BbUdntExgvnrvqO_g7CEItm74lfuz7Sf_varEF1Id_low"/>
+</div>
+<div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-success-green border-2 border-white"></div>
+</div>
+<p class="font-label-md text-on-background truncate w-20 text-center">Agus</p>
+</div>
+<!-- Add Friend Placeholder -->
+<div class="snap-start flex flex-col items-center space-y-2 min-w-[80px]">
+<button class="w-16 h-16 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center text-primary hover:bg-primary-fixed-dim/20 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-2xl">person_add</span>
+</button>
+<p class="font-label-md text-primary truncate w-20 text-center">Tambah</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (FAB) - Added to canvas, but note instructions say to suppress on transactional, this is a dashboard so it's allowed per specific instruction -->
+<button class="fixed bottom-24 right-margin-mobile md:right-margin-tablet w-14 h-14 bg-primary text-on-primary rounded-xl shadow-[0px_8px_16px_rgba(41,54,129,0.3)] hover:shadow-[0px_12px_24px_rgba(41,54,129,0.4)] hover:-translate-y-1 transition-all duration-200 flex items-center justify-center z-40 group">
+<span class="material-symbols-outlined text-[28px] group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+<!-- BottomNavBar (From JSON - Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter pb-4 pt-2 bg-surface border-t border-outline-variant shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined icon-filled">explore</span>
+<span class="font-label-sm">Explore</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest rounded-full transition-all">
+<span class="material-symbols-outlined">group_work</span>
+<span class="font-label-sm">Convoy</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest rounded-full transition-all">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm">Friends</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-highest rounded-full transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm">Profile</span>
+</button>
+</nav>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</body></html>

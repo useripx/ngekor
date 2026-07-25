@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ngekor - Convoy Navigation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#d0e7e6",
+                      "secondary-fixed": "#d9e2ff",
+                      "on-secondary-fixed": "#001945",
+                      "tertiary-fixed-dim": "#98cfe0",
+                      "surface": "#e7fefd",
+                      "secondary-fixed-dim": "#b0c6ff",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "warning-amber": "#F4A261",
+                      "surface-container": "#dbf2f1",
+                      "error": "#ba1a1a",
+                      "success-green": "#2D6A4F",
+                      "on-secondary-fixed-variant": "#00429b",
+                      "on-surface": "#0a1f1f",
+                      "primary": "#0f1e6b",
+                      "inverse-surface": "#1f3434",
+                      "outline-variant": "#c6c5d3",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#FFFFFF",
+                      "on-primary-fixed-variant": "#33408b",
+                      "tertiary-container": "#004452",
+                      "inverse-primary": "#bbc3ff",
+                      "surface-bright": "#e7fefd",
+                      "on-surface-variant": "#454651",
+                      "tertiary": "#002c36",
+                      "surface-container-low": "#e1f8f7",
+                      "surface-container-high": "#d6edec",
+                      "on-background": "#0a1f1f",
+                      "tertiary-fixed": "#b4ebfd",
+                      "on-primary-fixed": "#000f5d",
+                      "on-secondary": "#ffffff",
+                      "background": "#e7fefd",
+                      "error-container": "#ffdad6",
+                      "secondary": "#205abe",
+                      "outline": "#767682",
+                      "surface-main": "#F8FBFA",
+                      "on-secondary-container": "#002f74",
+                      "surface-tint": "#4c58a5",
+                      "on-tertiary-fixed": "#001f27",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#c8dfde",
+                      "on-tertiary-container": "#7ab1c1",
+                      "on-primary-container": "#96a3f5",
+                      "surface-variant": "#d0e7e6",
+                      "on-tertiary-fixed-variant": "#0c4e5c",
+                      "primary-container": "#293681",
+                      "primary-fixed": "#dee0ff",
+                      "secondary-container": "#6a98ff",
+                      "critical-red": "#E63946",
+                      "primary-fixed-dim": "#bbc3ff",
+                      "inverse-on-surface": "#def5f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "margin-mobile": "16px",
+                      "container-padding": "16px",
+                      "base": "4px",
+                      "margin-tablet": "24px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "hankenGrotesk"
+                      ],
+                      "label-md": [
+                              "hankenGrotesk"
+                      ],
+                      "display-lg": [
+                              "manrope"
+                      ],
+                      "title-lg": [
+                              "manrope"
+                      ],
+                      "body-lg": [
+                              "hankenGrotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "manrope"
+                      ],
+                      "label-sm": [
+                              "hankenGrotesk"
+                      ],
+                      "headline-lg": [
+                              "manrope"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md h-screen w-screen overflow-hidden flex flex-col relative selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top Navigation Bar - Context: Convoy -->
+<header class="bg-surface-container-low dark:bg-surface-container-lowest text-primary dark:text-primary-fixed docked full-width top-0 shadow-sm flex justify-between items-center w-full px-margin-mobile py-base z-50">
+<button class="text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">satellite_alt</span>
+</button>
+<h1 class="text-title-lg font-title-lg font-bold text-primary dark:text-primary-fixed">Ngekor</h1>
+<button class="text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</button>
+</header>
+<!-- Main Map Canvas -->
+<main class="flex-grow relative overflow-hidden bg-surface-container-highest">
+<!-- Simulated Map Background -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-[url('placeholder')] bg-cover bg-center opacity-80" data-alt="A highly detailed top-down view of a modern city map interface, featuring distinct streets, highways, and natural features like rivers and parks. The color palette is bright and functional, primarily utilizing soft teals, light blues, and stark whites typical of a premium GPS application. Subtle shading indicates elevation and building footprints, creating a sense of tactile depth. The overall aesthetic is clean, authoritative, and optimized for high-contrast visibility." data-location="Jakarta" style=""></div>
+<!-- Route Polyline (Simulated SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-md z-10" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M 10 90 C 30 70, 40 80, 50 50 S 70 20, 90 10" fill="none" stroke="url(#routeGradient)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<defs>
+<lineargradient id="routeGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#293681"></stop> <!-- primary-container -->
+<stop offset="100%" stop-color="#6a98ff"></stop> <!-- secondary-container -->
+</lineargradient>
+</defs>
+</svg>
+<!-- User Marker -->
+<div class="absolute top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center border-2 border-primary-container relative">
+<span class="material-symbols-outlined text-primary-container text-2xl" style="font-variation-settings: 'FILL' 1;">two_wheeler</span>
+<!-- Heading Indicator -->
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[8px] border-b-primary-container"></div>
+</div>
+<div class="mt-1 bg-surface-container-lowest px-2 py-0.5 rounded-full shadow-sm text-label-sm font-label-sm text-primary font-bold">You</div>
+</div>
+<!-- Leader Marker -->
+<div class="absolute top-[20%] left-[70%] transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="w-10 h-10 bg-primary-container rounded-full shadow-lg flex items-center justify-center border-2 border-white relative">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div class="mt-1 bg-surface-container-lowest px-2 py-0.5 rounded-full shadow-sm text-label-sm font-label-sm text-on-surface-variant">Leader</div>
+</div>
+</div>
+<!-- Overlays -->
+<div class="absolute inset-0 z-30 pointer-events-none flex flex-col justify-between p-4 pb-24 md:pb-4">
+<!-- Top Section: Guidance & Alerts -->
+<div class="flex flex-col gap-3 w-full max-w-md mx-auto pointer-events-auto">
+<!-- Turn-by-turn Guidance Card -->
+<div class="bg-primary-container text-on-primary rounded-xl shadow-[0_4px_12px_rgba(41,54,129,0.2)] p-4 flex items-center gap-4 border border-outline/20 backdrop-blur-sm">
+<div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">turn_left</span>
+</div>
+<div class="flex-grow">
+<p class="text-label-md font-label-md text-primary-fixed-dim">Next Turn</p>
+<h2 class="text-title-lg font-title-lg font-bold">Belok Kiri</h2>
+<p class="text-body-md font-body-md text-white/90">200m <span class="mx-1">•</span> Jl. Merdeka Raya</p>
+</div>
+</div>
+<!-- Alert Banner (Hidden by default, shown for demonstration) -->
+<div class="hidden bg-error-container text-on-error-container rounded-lg shadow-md p-3 flex items-center gap-3 border border-error/30 animate-pulse">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="text-label-md font-label-md font-bold">Off-Route Detected! Recalculating to rejoin convoy...</p>
+</div>
+</div>
+<!-- Bottom Section: Info Panel & Controls -->
+<div class="flex flex-col gap-4 w-full max-w-md mx-auto pointer-events-auto">
+<!-- Floating Camera Controls -->
+<div class="flex justify-end gap-2 pr-2">
+<button class="w-12 h-12 bg-surface-container-lowest rounded-full shadow-[0_4px_12px_rgba(15,30,107,0.1)] flex items-center justify-center text-primary border border-outline-variant hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">my_location</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest rounded-full shadow-[0_4px_12px_rgba(15,30,107,0.1)] flex items-center justify-center text-primary-container border border-outline-variant hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">center_focus_strong</span>
+</button>
+</div>
+<!-- Bottom Info Panel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(15,30,107,0.15)] p-5 border-t-4 border-t-primary-container flex flex-col gap-4">
+<div class="flex justify-between items-end border-b border-outline-variant pb-3">
+<div>
+<h3 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider mb-1">Convoy Status</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-display-lg font-display-lg font-bold text-primary">2.4</span>
+<span class="text-title-lg font-title-lg text-on-surface-variant font-medium">km</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Behind Leader</p>
+</div>
+<div class="text-right">
+<h3 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider mb-1">ETA</h3>
+<div class="text-headline-lg font-headline-lg font-bold text-primary">14:30</div>
+<p class="text-body-md font-body-md text-success-green font-medium flex items-center justify-end gap-1 mt-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">sync</span> On Time
+                            </p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-success-green animate-pulse"></div>
+<span class="text-label-md font-label-md text-on-surface">GPS Synced</span>
+</div>
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-label-md font-bold hover:bg-secondary-fixed transition-colors">
+                             View Route Details
+                         </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar - Convoy Tab Active -->
+<nav class="bg-surface dark:bg-surface-dim docked full-width bottom-0 rounded-t-xl shadow-lg border-t border-outline-variant dark:border-outline fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter pb-4 pt-2 md:hidden">
+<!-- Explore -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-highest dark:hover:bg-surface-container-high rounded-full transition-all" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="text-label-sm font-label-sm">Explore</span>
+</a>
+<!-- Convoy (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-primary-container text-on-secondary-container dark:text-on-primary-container rounded-full px-4 py-1 scale-90 transition-transform duration-150 shadow-sm" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">group_work</span>
+<span class="text-label-sm font-label-sm font-bold">Convoy</span>
+</a>
+<!-- Friends -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-highest dark:hover:bg-surface-container-high rounded-full transition-all" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="text-label-sm font-label-sm">Friends</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-highest dark:hover:bg-surface-container-high rounded-full transition-all" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+<style>
+        /* Hide scrollbar for clean app-like feel */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>
